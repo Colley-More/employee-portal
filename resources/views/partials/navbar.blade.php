@@ -1,0 +1,8 @@
+<header class="bg-[#111] border-b border-[#222] shadow-sm px-6 py-4 flex items-center justify-between text-white">
+    <h1 class="text-2xl font-bold text-red-600">Employee Portal</h1>
+
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button class="bg-red-600 text-white px-4 py-2 rounded hover:bg-[#dc2626]">Logout</button>
+    </form>
+</header>

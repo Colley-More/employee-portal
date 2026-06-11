@@ -1,0 +1,36 @@
+
+  GET|HEAD  / .............................................. routes/web.php:15
+  GET|HEAD  dashboard ......................... dashboard › routes/web.php:118
+  GET|HEAD  employee/dashboard ....... employee.dashboard › routes/web.php:155
+  GET|HEAD  employees ............................... EmployeeController@index
+  GET|HEAD  employees/{employee} ..................... EmployeeController@show
+  GET|HEAD  forgot-password ............. password.request › routes/web.php:73
+  POST      forgot-password ............... password.email › routes/web.php:77
+  PATCH     leave/{leave}/approve leaves.approve › LeaveRequestController@app…
+  PATCH     leave/{leave}/reject leaves.reject › LeaveRequestController@reject
+  GET|HEAD  leaves ............... leaves.index › LeaveRequestController@index
+  POST      leaves ............... leaves.store › LeaveRequestController@store
+  GET|HEAD  leaves/create ...... leaves.create › LeaveRequestController@create
+  GET|HEAD  login .................................. login › routes/web.php:42
+  POST      login ........................... login.submit › routes/web.php:46
+  POST      logout ............................... logout › routes/web.php:130
+  GET|HEAD  manager/dashboard ......... manager.dashboard › routes/web.php:151
+  GET|HEAD  manager/leaves manager.leaves › LeaveRequestController@allRequests
+  GET|HEAD  my-tasks ................. tasks.my_tasks › TaskController@myTasks
+  GET|HEAD  register ................................................ register
+  POST      register ..................... register.submit › routes/web.php:22
+  POST      reset-password ............... password.update › routes/web.php:93
+  GET|HEAD  reset-password/{token} ........ password.reset › routes/web.php:89
+  GET|HEAD  storage/{path} storage.local › vendor/laravel/framework/src/Illum…
+  PUT       storage/{path} storage.local.upload › vendor/laravel/framework/sr…
+  GET|HEAD  tasks ......................... tasks.index › TaskController@index
+  POST      tasks ......................... tasks.store › TaskController@store
+  GET|HEAD  tasks/create ................ tasks.create › TaskController@create
+  PUT       tasks/{task} ................ tasks.update › TaskController@update
+  DELETE    tasks/{task} .............. tasks.destroy › TaskController@destroy
+  GET|HEAD  tasks/{task}/edit ............... tasks.edit › TaskController@edit
+  PATCH     tasks/{task}/status tasks.update_status › TaskController@updateSt…
+  GET|HEAD  up vendor/laravel/framework/src/Illuminate/Foundation/Configurati…
+
+                                                           Showing [32] routes
+
