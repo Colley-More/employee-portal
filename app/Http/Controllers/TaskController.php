@@ -70,8 +70,8 @@ class TaskController extends Controller
      */
     public function updateStatus(Request $request, Task $task)
     {
-        //Use auth()->id() not $task->assigned_to directly
-        if ($task->assigned_to !== Auth::id()) {
+        // Ensure types match when comparing assigned user id to authenticated id
+        if ((int) $task->assigned_to !== Auth::id()) {
             abort(403, 'Unauthorized action.');
         }
 

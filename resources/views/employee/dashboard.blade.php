@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="min-h-screen bg-black text-white p-6">
+<div class="min-h-screen text-white p-6">
 
     <div class="max-w-6xl mx-auto">
 
@@ -39,7 +39,7 @@
 
         {{-- Status Message --}}
         @if(session('status'))
-            <div class="rounded-lg theme-card border border-[#222] text-white p-4 mb-6">
+            <div class="rounded-lg theme-card border border-red-600 bg-[#061c36] text-white p-4 mb-6">
                 {{ session('status') }}
             </div>
         @endif
@@ -48,7 +48,7 @@
         <div class="grid md:grid-cols-3 gap-6">
 
             {{-- My Tasks --}}
-            <div class="rounded-xl theme-card p-6 shadow-lg">
+            <div class="rounded-xl theme-card p-6 shadow-lg border border-[#173559]">
                 <h2 class="text-xl font-bold mb-3 text-red-600">My Tasks</h2>
 
                 <p class="theme-muted mb-4">View assigned tasks and update progress.</p>
@@ -57,7 +57,7 @@
             </div>
 
             {{-- Request Leave --}}
-            <div class="rounded-xl theme-card p-6 shadow-lg">
+            <div class="rounded-xl theme-card p-6 shadow-lg border border-[#173559]">
                 <h2 class="text-xl font-bold mb-3 text-red-600">Request Leave</h2>
 
                 <p class="theme-muted mb-4">Submit a new leave application.</p>
@@ -66,7 +66,7 @@
             </div>
 
             {{-- Leave History --}}
-            <div class="rounded-xl theme-card p-6 shadow-lg">
+            <div class="rounded-xl theme-card p-6 shadow-lg border border-[#173559]">
                 <h2 class="text-xl font-bold mb-3 text-red-600">My Leave Requests</h2>
 
                 <p class="theme-muted mb-4">Track approved, rejected and pending requests.</p>

@@ -1,7 +1,7 @@
 @extends('layouts.guest')
 
 @section('content')
-    <h1 class="text-2xl font-semibold mb-6 text-gray-900 text-center">Log in</h1>
+    <h1 class="text-10xl font-semibold mb-10 text-gray-900 text-center">Log in</h1>
 
     @if ($errors->any())
         <div class="mb-4 rounded border border-[#dc2626] bg-[#111] p-4 text-sm text-red-500">

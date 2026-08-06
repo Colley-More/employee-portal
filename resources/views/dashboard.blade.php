@@ -1,32 +1,42 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Dashboard - {{ config('app.name', 'Laravel') }}</title>
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
-        @vite(['resources/css/app.css'])
-    </head>
-    <body class="min-h-screen theme-bg text-white flex items-start justify-center pt-8 pb-8 px-6">
-        <div class="w-full max-w-3xl rounded-lg theme-card p-4 shadow">
-            <div class="flex items-center justify-between gap-4 mb-6">
-                <div class="flex items-center gap-4">
-                    <img src="{{ asset('images/Aimsoft - Copy.jpg') }}" alt="Aimsoft Logo" class="h-20 w-auto rounded-sm border border-[#222] bg-[#111]" />
-                    <div>
-                        <h1 class="text-3xl font-semibold text-white">Dashboard</h1>
-                        <p class="text-sm theme-muted">Welcome back, {{ auth()->user()->name ?? auth()->user()->email }}.</p>
-                    </div>
-                </div>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="rounded-sm bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-[#dc2626]">Log out</button>
-                </form>
-            </div>
-            <div class="rounded-sm border border-[#222] bg-[#111] p-6 text-sm text-white">
-                <p>This is your dashboard.</p>
-                <p class="mt-4 text-sm theme-muted">Role: <strong>{{ auth()->user()->role ?? 'not set' }}</strong></p>
+@extends('layouts.app')
+
+@section('content')
+<div class="max-w-4xl mx-auto">
+    <div class="rounded-xl theme-card shadow-lg p-6 mb-6 border-l-8 border-red-600">
+        <h1 class="text-3xl font-bold text-white">Dashboard</h1>
+        <p class="mt-2 theme-muted">Welcome back, {{ auth()->user()->name ?? auth()->user()->email }}.</p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-xl theme-card border border-[#222] p-6">
+            <h2 class="text-xl font-semibold text-white">Account Info</h2>
+            <div class="mt-4 space-y-3 text-sm text-white/80">
+                <p><span class="font-semibold text-white">Name:</span> {{ auth()->user()->name ?? 'Unknown' }}</p>
+                <p><span class="font-semibold text-white">Email:</span> {{ auth()->user()->email }}</p>
+                <p><span class="font-semibold text-white">Role:</span> {{ auth()->user()->role ?? 'Not assigned' }}</p>
             </div>
         </div>
-    </body>
-</html>
+
+        <div class="rounded-xl theme-card border border-[#222] p-6">
+            <h2 class="text-xl font-semibold text-white">Quick Actions</h2>
+            <div class="mt-4 space-y-4">
+                <a href="{{ route('tasks.my_tasks') }}" class="block rounded-lg bg-red-600 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-red-700">View My Tasks</a>
+                <a href="{{ route('leaves.index') }}" class="block rounded-lg bg-gray-900 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-white/10">View Leave Requests</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="rounded-xl theme-card border border-[#222] p-6 mt-6">
+        <h2 class="text-xl font-semibold text-white">Role Details</h2>
+        <p class="mt-4 text-sm theme-muted">
+            @if(auth()->user()->role === 'manager')
+                You have manager access. Use the sidebar links to manage tasks and review leave requests.
+            @elseif(auth()->user()->role === 'employee')
+                You have employee access. Submit leave requests and update your task status from the links above.
+            @else
+                Your account currently does not have a role assigned. Please contact your administrator if you believe this is incorrect.
+            @endif
+        </p>
+    </div>
+</div>
+@endsection
