@@ -8,7 +8,7 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
     </head>
-    <body class="min-h-screen theme-bg">
+    <body class="min-h-screen" style="background-color: #ffffff;">
         <div class="min-h-screen flex">
             @include('partials.sidebar')
             <div class="flex-1 flex flex-col">

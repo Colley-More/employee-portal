@@ -1,5 +1,6 @@
 <aside class="w-64 min-h-screen bg-black text-white border-r border-[#222]">
-    <div class="p-6 border-b border-[#222]">
+    <div class="p-6 border-b border-[#222] flex items-center gap-3">
+        <img src="{{ asset('images/Aimsoft - Copy.jpg') }}" alt="Aimsoft" class="h-12 rounded" />
         <h2 class="text-2xl font-bold text-red-600">Employee Portal</h2>
     </div>
 
