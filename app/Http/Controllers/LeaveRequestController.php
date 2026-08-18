@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Auth;
 
 class LeaveRequestController extends Controller
 {
-    //
     public function index()
     {
         $leaves =LeaveRequest::where('user_id', Auth::id())

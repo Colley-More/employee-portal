@@ -7,14 +7,14 @@
 
 @layer base {
     :root {
-        --theme-bg: #051627;
-        --theme-surface: #0b1f3a;
-        --theme-surface-alt: #112a4d;
-        --theme-border: #173559;
-        --theme-text: #f8f8f8;
-        --theme-muted: #9bb4d0;
-        --theme-accent: #ef4444;
-        --theme-accent-strong: #dc2626;
+        --theme-bg: #000000;
+        --theme-surface: #121212;
+        --theme-surface-alt: #1a1a1a;
+        --theme-border: #262626;
+        --theme-text: #ffffff;
+        --theme-muted: #a1a1aa;
+        --theme-accent: #dc2626;
+        --theme-accent-strong: #b91c1c;
         --theme-success: #16a34a;
         --theme-success-soft: #163f2f;
     }

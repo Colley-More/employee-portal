@@ -2,6 +2,21 @@
 
 @section('content')
 <div class="max-w-4xl mx-auto">
+    @php
+        $logo = null;
+        if (file_exists(public_path('images/aimsoft-Copy.jpg'))) {
+            $logo = asset('images/aimsoft-Copy.jpg');
+        } elseif (file_exists(public_path('images/Aimsoft - Copy.jpg'))) {
+            $logo = asset('images/Aimsoft - Copy.jpg');
+        }
+    @endphp
+
+    @if($logo)
+        <div class="mb-6 flex justify-start">
+            <img src="{{ $logo }}" alt="Aimsoft Logo" class="h-20 rounded-lg object-contain bg-white p-1 shadow-md">
+        </div>
+    @endif
+
     <div class="rounded-xl theme-card shadow-lg p-6 mb-6 border-l-8 border-red-600">
         <h1 class="text-3xl font-bold text-white">Dashboard</h1>
         <p class="mt-2 theme-muted">Welcome back, {{ auth()->user()->name ?? auth()->user()->email }}.</p>

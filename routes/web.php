@@ -51,8 +51,6 @@ Route::middleware('guest')->group(function () {
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            // show logo once after successful login
-            $request->session()->flash('show_logo', true);
 
             if (Auth::user()->role === 'manager') {
                 return redirect('/manager/dashboard');

@@ -13,10 +13,9 @@
         }
     @endphp
 
-    @if(session('show_logo') && $logo)
-        <div class="mb-6">
-            <img src="{{ $logo }}" alt="Aimsoft Logo"
-                 class="h-24 object-contain">
+    @if($logo)
+        <div class="mb-6 flex justify-start">
+            <img src="{{ $logo }}" alt="Aimsoft Logo" class="h-20 rounded-lg object-contain bg-white p-1 shadow-md">
         </div>
     @endif
 
@@ -38,7 +37,6 @@
 
     <div class="grid md:grid-cols-3 gap-6">
 
-        <!-- Task Management -->
         <div class="rounded-lg theme-card shadow-md p-6 border-l-4 border-red-600">
 
             <h2 class="text-xl font-semibold mb-2 text-white">
@@ -56,7 +54,6 @@
 
         </div>
 
-        <!-- Assign Tasks -->
         <div class="rounded-lg theme-card shadow-md p-6 border-l-4 border-red-600">
 
             <h2 class="text-xl font-semibold mb-2 text-white">
@@ -74,7 +71,6 @@
 
         </div>
 
-        <!-- Leave Management -->
         <div class="rounded-lg theme-card shadow-md p-6 border-l-4 border-red-600">
 
             <h2 class="text-xl font-semibold mb-2 text-white">
